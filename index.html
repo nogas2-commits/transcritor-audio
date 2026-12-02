@@ -30,8 +30,11 @@
   .drop span { color: var(--muted); font-size: 13px; }
   .opts { margin-top: 14px; display: grid; gap: 8px; font-size: 14px; }
   .opts label { display: flex; gap: 8px; align-items: center; }
-  .opts select { flex: 1; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line);
-    background: var(--panel); color: var(--ink); }
+  .opts label.row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+  .opts label.row > select, .opts label.row > input { width: 100%; min-width: 0; max-width: 100%;
+    padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; text-overflow: ellipsis; }
+  .card { min-width: 0; }
   .engine { margin-top: 12px; font-size: 12px; color: var(--muted); }
   .engine b { color: var(--ink); font-weight: 600; }
   .files { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -77,7 +80,7 @@
         accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.flac,.aac,.amr,.wma,.3gp,.caf,.mp4,.webm,.mov,.mkv">
 
       <div class="opts">
-        <label>Modelo
+        <label class="row">Modelo
           <select id="model">
             <option value="onnx-community/whisper-tiny">Tiny · mais rápido, menos preciso (~40 MB)</option>
             <option value="onnx-community/whisper-base">Base · rápido (~80 MB)</option>
@@ -85,7 +88,7 @@
             <option value="onnx-community/whisper-large-v3-turbo">Large v3 Turbo · mais preciso, ideal com GPU (~800 MB)</option>
           </select>
         </label>
-        <label>Idioma
+        <label class="row">Idioma
           <select id="lang">
             <option value="portuguese">Português</option>
             <option value="english">Inglês</option>
@@ -93,8 +96,8 @@
             <option value="">Detectar automaticamente</option>
           </select>
         </label>
-        <label>Começar em
-          <input id="startAt" placeholder="00:00:00 (opcional)" style="flex:1;padding:5px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit">
+        <label class="row">Começar em
+          <input id="startAt" placeholder="00:00:00 (opcional)">
         </label>
         <label><input type="checkbox" id="optTimes" checked> Mostrar tempo de cada fala no texto</label>
         <label><input type="checkbox" id="optTitles" checked> Título com o nome de cada arquivo</label>
@@ -119,7 +122,7 @@
       <p class="note">O Excel traz duas abas: <b>Transcricoes</b> (uma linha por áudio) e <b>Trechos</b> (cada fala com início e fim). Mesmo modelo + mesmo áudio = mesmo resultado. Se o computador tiver GPU compatível, ela é usada automaticamente. Áudios longos são lidos em blocos de 10 min e o progresso fica salvo: se a aba fechar, solte o mesmo arquivo de novo e ele continua de onde parou. “Começar em” (ex.: 00:34:00 ou 34) pula o início de um arquivo novo.</p>
     </section>
   </div>
-  <footer class="ver">Transcritor de Áudio · <strong>versão 1.4</strong> · atualizado em 06/11/2026 · áudios longos em blocos de 10 min, progresso salvo e “Começar em”</footer>
+  <footer class="ver">Transcritor de Áudio · <strong>versão 1.5</strong> · atualizado em 06/11/2026 · correção do layout dos campos Modelo, Idioma e Começar em</footer>
 </div>
 
 <script src="vendor/xlsx.full.min.js"></script>
